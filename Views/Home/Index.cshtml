@@ -1,0 +1,84 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    int total = ViewBag.TotalStudents ?? 0;
+    var byDept = ViewBag.ByDepartment as Dictionary<string, int> ?? new Dictionary<string, int>();
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-5 fw-bold text-primary"><i class="bi bi-mortarboard-fill me-2"></i>Student Management System</h1>
+    <p class="lead text-muted">Manage student registrations, records, and information in one place.</p>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center p-4 h-100" style="border-left: 5px solid #0d6efd !important;">
+            <div class="card-body">
+                <i class="bi bi-people-fill text-primary" style="font-size:2.5rem;"></i>
+                <h2 class="fw-bold mt-2 text-primary">@total</h2>
+                <p class="text-muted mb-0">Total Students</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center p-4 h-100" style="border-left: 5px solid #198754 !important;">
+            <div class="card-body">
+                <i class="bi bi-building text-success" style="font-size:2.5rem;"></i>
+                <h2 class="fw-bold mt-2 text-success">@byDept.Count</h2>
+                <p class="text-muted mb-0">Departments</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center p-4 h-100" style="border-left: 5px solid #ffc107 !important;">
+            <div class="card-body">
+                <i class="bi bi-person-plus-fill text-warning" style="font-size:2.5rem;"></i>
+                <h2 class="fw-bold mt-2 text-warning">CRUD</h2>
+                <p class="text-muted mb-0">Full Management</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-lightning-fill text-primary me-2"></i>Quick Actions</h5>
+                <div class="d-grid gap-2">
+                    <a asp-controller="Students" asp-action="Create" class="btn btn-primary">
+                        <i class="bi bi-person-plus-fill me-2"></i>Register New Student
+                    </a>
+                    <a asp-controller="Students" asp-action="Index" class="btn btn-outline-primary">
+                        <i class="bi bi-list-ul me-2"></i>View All Students
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-bar-chart-fill text-success me-2"></i>Students by Department</h5>
+                @if (!byDept.Any())
+                {
+                    <p class="text-muted">No students registered yet.</p>
+                }
+                else
+                {
+                    foreach (var dept in byDept.OrderByDescending(d => d.Value))
+                    {
+                        var pct = total > 0 ? (int)((dept.Value / (double)total) * 100) : 0;
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span>@dept.Key</span><span class="fw-semibold">@dept.Value</span>
+                            </div>
+                            <div class="progress" style="height:8px;">
+                                <div class="progress-bar bg-primary" style="width:@pct%"></div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
